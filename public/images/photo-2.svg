@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f0ebe3"/>
+      <stop offset="100%" stop-color="#e8dcc8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg2)"/>
+  <ellipse cx="300" cy="320" rx="140" ry="160" fill="#c9a9a0" opacity="0.15"/>
+  <text x="300" y="420" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#9a7b4f" opacity="0.7">Photo 2</text>
+  <text x="300" y="460" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#7a726c" opacity="0.5">Replace with your photo</text>
+  <rect x="40" y="40" width="520" height="670" rx="16" stroke="#c4a265" stroke-width="1.5" fill="none" opacity="0.25"/>
+</svg>

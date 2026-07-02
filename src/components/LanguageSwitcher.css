@@ -1,0 +1,59 @@
+.lang-switcher {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0.2rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(196, 162, 101, 0.3);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-soft);
+}
+
+[dir='rtl'] .lang-switcher {
+  right: auto;
+  left: 1rem;
+}
+
+.lang-switcher__btn {
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: color 0.3s, background 0.3s;
+}
+
+[dir='rtl'] .lang-switcher__btn:last-child {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.75rem;
+}
+
+.lang-switcher__btn--active {
+  color: var(--color-ivory);
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold));
+  cursor: default;
+}
+
+.lang-switcher__btn:not(.lang-switcher__btn--active):hover {
+  color: var(--color-gold-dark);
+}
+
+.lang-switcher__divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(196, 162, 101, 0.25);
+}

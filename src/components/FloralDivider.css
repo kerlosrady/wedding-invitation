@@ -1,0 +1,22 @@
+.floral-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.5rem 0 1rem;
+  color: var(--color-gold);
+  opacity: 0.6;
+}
+
+.floral-divider__line {
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.floral-divider__icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}

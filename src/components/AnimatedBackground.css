@@ -1,0 +1,137 @@
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.animated-bg__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -5%, rgba(196, 162, 101, 0.14), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 90%, rgba(201, 169, 160, 0.1), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 5% 60%, rgba(212, 184, 122, 0.08), transparent 45%),
+    linear-gradient(175deg, var(--color-ivory) 0%, #f2ece4 40%, #f7f3ee 70%, #efe9e0 100%);
+  animation: bgShift 18s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+  0% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  100% {
+    filter: hue-rotate(8deg) brightness(1.02);
+  }
+}
+
+.animated-bg__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  animation: orbDrift ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes orbDrift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -20px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 25px) scale(0.95);
+  }
+  100% {
+    transform: translate(15px, 10px) scale(1.02);
+  }
+}
+
+.animated-bg__shimmer {
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgba(196, 162, 101, 0.03) 60deg,
+    transparent 120deg,
+    rgba(201, 169, 160, 0.04) 180deg,
+    transparent 240deg,
+    rgba(212, 184, 122, 0.03) 300deg,
+    transparent 360deg
+  );
+  animation: shimmerRotate 40s linear infinite;
+}
+
+@keyframes shimmerRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animated-bg__particle {
+  position: absolute;
+  bottom: -5px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  animation: particleRise linear infinite;
+}
+
+.animated-bg__particle--glow {
+  box-shadow: 0 0 6px rgba(196, 162, 101, 0.4);
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(25px);
+    opacity: 0;
+  }
+}
+
+.animated-bg__spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--color-gold-light);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkPulse ease-in-out infinite;
+}
+
+@keyframes sparkPulse {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-bg__gradient,
+  .animated-bg__orb,
+  .animated-bg__shimmer,
+  .animated-bg__particle,
+  .animated-bg__spark {
+    animation: none !important;
+  }
+
+  .animated-bg__particle,
+  .animated-bg__spark {
+    display: none;
+  }
+}

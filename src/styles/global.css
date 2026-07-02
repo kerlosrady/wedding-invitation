@@ -1,0 +1,118 @@
+/* ── Design Tokens ── */
+:root {
+  --color-ivory: #f7f3ee;
+  --color-champagne: #e8dcc8;
+  --color-gold: #c4a265;
+  --color-gold-light: #d4b87a;
+  --color-gold-dark: #9a7b4f;
+  --color-rose: #c9a9a0;
+  --color-rose-soft: #e8d5cf;
+  --color-charcoal: #2c2825;
+  --color-text: #3d3835;
+  --color-text-muted: #7a726c;
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Montserrat', system-ui, sans-serif;
+  --font-arabic: 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-arabic-display: 'Amiri', 'Noto Sans Arabic', serif;
+
+  --shadow-soft: 0 8px 32px rgba(44, 40, 37, 0.08);
+  --shadow-glow: 0 0 60px rgba(196, 162, 101, 0.2);
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--color-text);
+  background: var(--color-ivory);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  position: relative;
+  min-height: 100dvh;
+  background: var(--color-ivory);
+}
+
+[dir='rtl'] body {
+  font-family: var(--font-arabic);
+}
+
+[dir='rtl'] .hero__name,
+[dir='rtl'] .countdown__title,
+[dir='rtl'] .gallery__title,
+[dir='rtl'] .details__title,
+[dir='rtl'] .invitation__text,
+[dir='rtl'] .closing__message,
+[dir='rtl'] .closing__names,
+[dir='rtl'] .details__value {
+  font-family: var(--font-arabic-display);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+/* ── Scroll Reveal ── */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: reveal 0.9s var(--ease-out-expo) forwards;
+}
+
+.section-reveal:nth-child(2) { animation-delay: 0.08s; }
+.section-reveal:nth-child(3) { animation-delay: 0.12s; }
+.section-reveal:nth-child(4) { animation-delay: 0.16s; }
+.section-reveal:nth-child(5) { animation-delay: 0.2s; }
+.section-reveal:nth-child(6) { animation-delay: 0.24s; }
+.section-reveal:nth-child(7) { animation-delay: 0.28s; }
+.section-reveal:nth-child(8) { animation-delay: 0.32s; }
+.section-reveal:nth-child(9) { animation-delay: 0.36s; }
+.section-reveal:nth-child(10) { animation-delay: 0.4s; }
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-reveal,
+  .hero--visible .hero__photo-frame,
+  .hero--visible .hero__prelude,
+  .hero--visible .hero__names,
+  .hero--visible .hero__ornament,
+  .animated-bg__gradient,
+  .animated-bg__orb,
+  .animated-bg__shimmer,
+  .animated-bg__particle,
+  .animated-bg__spark {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
